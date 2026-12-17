@@ -72,6 +72,12 @@
         .btn-download:active { 
             transform: translateY(0); 
         }
+        .surum { 
+            margin-top: 12px; 
+            font-size: 12px; 
+            color: #d4af37; 
+            opacity: .85; 
+        }
         .info-text { 
             margin-top: 15px; 
             font-size: 11px; 
@@ -88,15 +94,28 @@
         <h1>Sezan Akademi</h1>
         <p>Mobil uygulamamızın en güncel sürümünü doğrudan güvenli sunucularımızdan indirmek için aşağıdaki butona tıklayın.</p>
         
-        <!-- Dönüştürülmüş doğrudan indirme bağlantınız -->
-        <a href="https://drive.google.com/file/d/13OtEdk2pur5zcNg48Lq0XRSkAf0mYT1B/view?usp=drive_link" class="btn-download" target="_blank">
+        <!-- Her zaman en son sürüm: GitHub (MrNaon08/sezanindir) yeni APK ürettikçe bu link kendiliğinden onu indirir -->
+        <a href="https://github.com/MrNaon08/sezanindir/releases/latest/download/sezan-akademi.apk" class="btn-download">
             Uygulamayı İndir (APK)
         </a>
+        <div class="surum" id="surum">En güncel sürüm · Android 7 ve üstü</div>
         
         <div class="info-text">
             Yükleme başlamazsa tarayıcınızın "İndirilenler" sekmesini kontrol ediniz ve bilinmeyen kaynaklara izin veriniz.
         </div>
     </div>
 
+    <script>
+        // En son sürüm numarasını ve boyutunu göster
+        fetch("https://api.github.com/repos/MrNaon08/sezanindir/releases/latest")
+            .then(r => r.ok ? r.json() : null)
+            .then(d => {
+                if (!d || !d.tag_name) return;
+                const a = (d.assets || []).find(x => x.name === "sezan-akademi.apk");
+                const t = new Date(d.published_at).toLocaleDateString("tr-TR");
+                document.getElementById("surum").textContent =
+                    "Sürüm " + d.tag_name.replace(/^v/, "") + (a ? " · " + (a.size / 1048576).toFixed(1) + " MB" : "") + " · " + t;
+            }).catch(() => {});
+    </script>
 </body>
 </html>
