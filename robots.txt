@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sezanindir.onrender.com/sitemap.xml
